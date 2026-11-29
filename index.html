@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VYPER — GL Drama Cinematic Archive</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Glass Header (AION 2 Style) -->
+  <header class="navbar">
+    <div class="brand">VYPER <span class="badge">GL HUB</span></div>
+    <nav class="nav-links">
+      <a href="#home" class="active">HOME</a>
+      <a href="#featured">COLLECTION</a>
+      <a href="#community">COMMUNITY</a>
+    </nav>
+    <a href="https://t.me/" target="_blank" class="cta-tg">JOIN TELEGRAM</a>
+  </header>
+
+  <!-- Side Section Indicator (AION 2 Style - Vertical Dots) -->
+  <div class="side-dots">
+    <a href="#home" class="dot active" data-label="HOME"></a>
+    <a href="#featured" class="dot" data-label="COLLECTION"></a>
+    <a href="#community" class="dot" data-label="REQUEST"></a>
+  </div>
+
+  <!-- SECTION 1: CINEMATIC HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg" style="background-image: url('vyper.png');"></div>
+    <div class="hero-vignette"></div>
+    <div class="hero-overlay-glow"></div>
+    
+    <div class="hero-content">
+      <p class="subtitle">EXCLUSIVE SERIES & HIGH-DEFINITION ARCHIVE</p>
+      <h1 class="main-title">VYPER</h1>
+      <p class="description">Your sanctuary for curated Girls' Love series, high-definition uploads, and exclusive drama archives.</p>
+      <div class="hero-actions">
+        <a href="#featured" class="btn-primary">EXPLORE COLLECTION</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <span>SCROLL TO ENTER</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 3D COVERFLOW FEATURED SERIES -->
+  <section id="featured" class="showcase">
+    <div class="ambient-glow" id="glow"></div>
+
+    <!-- Dynamic Header -->
+    <div class="collection-header">
+      <span class="collection-sub" id="activeSub">GL Romance / Fantasy</span>
+      <h2 class="collection-title" id="activeTitle">Guarded By A Queen</h2>
+    </div>
+
+    <!-- 3D Carousel Container -->
+    <div class="carousel-container">
+      <button class="nav-btn prev" id="prevBtn">&#10094;</button>
+      
+      <div class="carousel" id="carousel">
+        <!-- 1 -->
+        <div class="card active" data-title="Guarded By A Queen" data-sub="GL Romance / Fantasy" data-color="#be185d" style="background-image: url('https://narto-drama.com/assets/poster/918499.jpg');"></div>
+        <!-- 2 -->
+        <div class="card" data-title="Dear Ex, Call Me Auntie" data-sub="Drama / Karma Romance" data-color="#dc2626" style="background-image: url('https://narto-drama.com/assets/poster/845695.jpg');"></div>
+        <!-- 3 -->
+        <div class="card" data-title="Ride Me, My Mentor" data-sub="Mentorship / GL Romance" data-color="#7c3aed" style="background-image: url('photo_2026-11-29_22-55-21.jpg');"></div>
+        <!-- 4 -->
+        <div class="card" data-title="I Kissed A Vampire Queen" data-sub="Supernatural / Vampire Fantasy" data-color="#dc2626" style="background-image: url('https://img.nartodrama-api.online/poster/272405.jpg');"></div>
+        <!-- 5 -->
+        <div class="card" data-title="Athena: Medusa Love Me Once More" data-sub="Mythology / Fantasy Romance" data-color="#d97706" style="background-image: url('https://img.nartodrama-api.online/poster/528094.jpg');"></div>
+        <!-- 6 -->
+        <div class="card" data-title="Chained Together" data-sub="Suspense / Modern Romance" data-color="#0284c7" style="background-image: url('https://ryan.solona.tv/cdn-cgi/image/f=auto,q=82,metadata=none,fit=scale-down,w=900/media/chained-together/cover.jpg?v=1');"></div>
+        <!-- 7 -->
+        <div class="card" data-title="Seal Of Sin: The Angel's Forbidden" data-sub="Supernatural / Forbidden Romance" data-color="#be185d" style="background-image: url('https://narto-drama.com/assets/poster/1052688.jpg');"></div>
+        <!-- 8 -->
+        <div class="card" data-title="The Godmother's Deadly Revenge" data-sub="Crime / Thriller / Revenge Romance" data-color="#7c3aed" style="background-image: url('https://narto-drama.com/assets/poster/1270812.jpg');"></div>
+        <!-- 9 -->
+        <div class="card" data-title="Marked By The Alpha Queen I Swore To Kill" data-sub="Dark Fantasy / Werewolf Alpha" data-color="#dc2626" style="background-image: url('https://img.nartodrama-api.online/poster/760481.jpg');"></div>
+        <!-- 10 -->
+        <div class="card" data-title="Sold To The Icy Dragon Queen" data-sub="Fantasy / Dragon Royalty" data-color="#0284c7" style="background-image: url('https://narto-drama.com/assets/poster/1049193.jpg');"></div>
+        <!-- 11 -->
+        <div class="card" data-title="Lace Me Up, My Queen" data-sub="Royal Court / GL Romance" data-color="#be185d" style="background-image: url('https://img.nartodrama-api.online/poster/69579.jpg');"></div>
+        <!-- 12 -->
+        <div class="card" data-title="Reign Me In, My Queen" data-sub="Palace Intrigue / Power Dynamics" data-color="#d97706" style="background-image: url('https://narto-drama.com/assets/poster/910858.jpg');"></div>
+        <!-- 13 -->
+        <div class="card" data-title="Unblinded: My Girlfriend & I Slay Them All" data-sub="Action / Urban Fantasy / Battle" data-color="#7c3aed" style="background-image: url('https://img.nartodrama-api.online/poster/750491.jpg');"></div>
+        <!-- 14 -->
+        <div class="card" data-title="My Blood Elf Wife & Our Moonblood Daughter" data-sub="Elf Fantasy / Family Drama" data-color="#be185d" style="background-image: url('https://img.nartodrama-api.online/poster/531412.jpg');"></div>
+        <!-- 15 -->
+        <div class="card" data-title="The Empress Secret Rose" data-sub="Historical / Imperial Court Romance" data-color="#dc2626" style="background-image: url('https://img.nartodrama-api.online/poster/180293.webp');"></div>
+      </div>
+
+      <button class="nav-btn next" id="nextBtn">&#10095;</button>
+    </div>
+
+    <!-- Footer Counter -->
+    <div class="carousel-footer">
+      <span class="counter" id="counter">01 / 15</span>
+      <a href="https://t.me/thisisvyper" target="_blank" class="watch-link">WATCH ON TELEGRAM ↗</a>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COMMUNITY -->
+  <section id="community" class="community-section">
+    <div class="glass-panel">
+      <span class="tag">AUTOMATED REQUESTS</span>
+      <h2>CAN'T FIND A SERIES?</h2>
+      <p>Send your GL drama title directly through our Telegram Request Bot or join the main hub for daily drops.</p>
+      <div class="panel-buttons">
+        <a href="https://t.me/thisisvyper_reqbot" target="_blank" class="btn-primary">OPEN REQBOT</a>
+        <a href="https://t.me/" target="_blank" class="btn-glass">VYPER COMMUNITY</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
