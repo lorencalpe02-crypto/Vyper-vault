@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>VYPER — GL Drama Cinematic Archive</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
@@ -17,7 +17,7 @@
       <a href="#featured">COLLECTION</a>
       <a href="#community">COMMUNITY</a>
     </nav>
-    <a href="https://t.me/thisisvyper" target="_blank" class="cta-tg">JOIN TELEGRAM</a>
+    <a href="https://t.me/thisisvyper" target="_blank" class="cta-tg">TELEGRAM</a>
   </header>
 
   <!-- Side Section Indicator -->
@@ -27,21 +27,21 @@
     <a href="#community" class="dot" data-label="REQUEST"></a>
   </div>
 
-  <!-- SECTION 1: HOME (Blur Box with Vyper Profile & Texts) -->
+  <!-- SECTION 1: HOME -->
   <section id="home" class="hero">
     <div class="hero-bg" style="background-image: url('vyper.png');"></div>
     <div class="hero-vignette"></div>
     <div class="hero-overlay-glow"></div>
     
     <div class="hero-content">
-      <!-- Blur Box na may Profile ni Vyper -->
-      <div class="profile-blur-box">
-        <div class="profile-avatar" style="background-image: url('vyper.png');"></div>
+      <!-- Clickable Blur Box with Vyper Profile -->
+      <button type="button" class="profile-blur-box" id="openBilibiliModal" aria-label="Open Vyper Bilibili Profile">
+        <div class="profile-avatar" style="background-image: url('vyper profile.webp');"></div>
         <div class="profile-info">
-          <h3>VYPER</h3>
-          <span class="handle">@thisisvyper</span>
+          <h3>VYPER <span class="tap-hint">↗</span></h3>
+          <span class="handle">@thisisvyper • Tap for Bilibili</span>
         </div>
-      </div>
+      </button>
 
       <p class="subtitle">EXCLUSIVE SERIES & HIGH-DEFINITION ARCHIVE</p>
       <h1 class="main-title">VYPER</h1>
@@ -57,30 +57,148 @@
     </div>
   </section>
 
-  <!-- SECTION 2: FEATURED (Dual Sliding Rows with Glow on Hover) -->
+  <!-- POP-UP MODAL FOR BILIBILI -->
+  <div class="modal-overlay" id="bilibiliModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeBilibiliModal">&times;</button>
+      <div class="modal-avatar" style="background-image: url('vyper profile.webp');"></div>
+      <span class="modal-tag">OFFICIAL CREATOR SPACE</span>
+      <h3>VYPER</h3>
+      <p>Watch exclusive GL edits, trailers, and full uploads on our official Bilibili channel.</p>
+      <a href="https://www.bilibili.tv/en/space/1165057779" target="_blank" rel="noopener noreferrer" class="btn-primary modal-cta">
+        VISIT BILIBILI PROFILE ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- SECTION 2: FEATURED (Dual Sliding Rows - Tap/Hover Interactive) -->
   <section id="featured" class="showcase">
     <div class="ambient-glow" id="glow"></div>
 
     <div class="collection-header">
       <span class="collection-sub">CURATED ARCHIVES</span>
       <h2 class="collection-title">Featured Cinematic Series</h2>
+      <p class="mobile-tap-note">Tap or hover any cover to pause & view details</p>
     </div>
 
     <!-- Row 1: Slides to Right -->
     <div class="slider-track-container">
       <div class="slider-track slide-right" id="row1">
         <!-- Items 1 to 8 -->
-        <div class="card" data-title="Guarded By A Queen" data-sub="GL Romance / Fantasy" style="background-image: url('https://narto-drama.com/assets/poster/918499.jpg');"></div>
-        <div class="card" data-title="Dear Ex, Call Me Auntie" data-sub="Drama / Karma Romance" style="background-image: url('https://narto-drama.com/assets/poster/845695.jpg');"></div>
-        <div class="card" data-title="Ride Me, My Mentor" data-sub="Mentorship / GL Romance" style="background-image: url('photo_2026-11-29_22-55-21.jpg');"></div>
-        <div class="card" data-title="I Kissed A Vampire Queen" data-sub="Supernatural / Vampire Fantasy" style="background-image: url('https://img.nartodrama-api.online/poster/272405.jpg');"></div>
-        <div class="card" data-title="Athena: Medusa Love Me Once More" data-sub="Mythology / Fantasy Romance" style="background-image: url('https://img.nartodrama-api.online/poster/528094.jpg');"></div>
-        <div class="card" data-title="Chained Together" data-sub="Suspense / Modern Romance" style="background-image: url('https://ryan.solona.tv/cdn-cgi/image/f=auto,q=82,metadata=none,fit=scale-down,w=900/media/chained-together/cover.jpg?v=1');"></div>
-        <div class="card" data-title="Seal Of Sin: The Angel's Forbidden" data-sub="Supernatural / Forbidden Romance" style="background-image: url('https://narto-drama.com/assets/poster/1052688.jpg');"></div>
-        <div class="card" data-title="The Godmother's Deadly Revenge" data-sub="Crime / Thriller / Revenge" style="background-image: url('https://narto-drama.com/assets/poster/1270812.jpg');"></div>
-        <!-- Duplicate for infinite smooth loop -->
-        <div class="card" data-title="Guarded By A Queen" data-sub="GL Romance / Fantasy" style="background-image: url('https://narto-drama.com/assets/poster/918499.jpg');"></div>
-        <div class="card" data-title="Dear Ex, Call Me Auntie" data-sub="Drama / Karma Romance" style="background-image: url('https://narto-drama.com/assets/poster/845695.jpg');"></div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/918499.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">GL Romance / Fantasy</span>
+            <h4 class="card-title">Guarded By A Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/845695.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Drama / Karma Romance</span>
+            <h4 class="card-title">Dear Ex, Call Me Auntie</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('photo_2026-11-29_22-55-21.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Mentorship / GL Romance</span>
+            <h4 class="card-title">Ride Me, My Mentor</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/272405.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Supernatural / Vampire</span>
+            <h4 class="card-title">I Kissed A Vampire Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/528094.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Mythology / Fantasy</span>
+            <h4 class="card-title">Athena: Medusa Love Me Once More</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://ryan.solona.tv/cdn-cgi/image/f=auto,q=82,metadata=none,fit=scale-down,w=900/media/chained-together/cover.jpg?v=1');">
+          <div class="card-overlay">
+            <span class="card-genre">Suspense / Modern Romance</span>
+            <h4 class="card-title">Chained Together</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/1052688.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Supernatural / Forbidden</span>
+            <h4 class="card-title">Seal Of Sin: The Angel's Forbidden</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/1270812.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Crime / Thriller / Revenge</span>
+            <h4 class="card-title">The Godmother's Deadly Revenge</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+
+        <!-- Duplicate Set for Seamless Infinite Loop -->
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/918499.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">GL Romance / Fantasy</span>
+            <h4 class="card-title">Guarded By A Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/845695.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Drama / Karma Romance</span>
+            <h4 class="card-title">Dear Ex, Call Me Auntie</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('photo_2026-11-29_22-55-21.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Mentorship / GL Romance</span>
+            <h4 class="card-title">Ride Me, My Mentor</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/272405.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Supernatural / Vampire</span>
+            <h4 class="card-title">I Kissed A Vampire Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/528094.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Mythology / Fantasy</span>
+            <h4 class="card-title">Athena: Medusa Love Me Once More</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://ryan.solona.tv/cdn-cgi/image/f=auto,q=82,metadata=none,fit=scale-down,w=900/media/chained-together/cover.jpg?v=1');">
+          <div class="card-overlay">
+            <span class="card-genre">Suspense / Modern Romance</span>
+            <h4 class="card-title">Chained Together</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/1052688.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Supernatural / Forbidden</span>
+            <h4 class="card-title">Seal Of Sin: The Angel's Forbidden</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/1270812.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Crime / Thriller / Revenge</span>
+            <h4 class="card-title">The Godmother's Deadly Revenge</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -88,29 +206,119 @@
     <div class="slider-track-container">
       <div class="slider-track slide-left" id="row2">
         <!-- Items 9 to 15 -->
-        <div class="card" data-title="Marked By The Alpha Queen" data-sub="Dark Fantasy / Werewolf Alpha" style="background-image: url('https://img.nartodrama-api.online/poster/760481.jpg');"></div>
-        <div class="card" data-title="Sold To The Icy Dragon Queen" data-sub="Fantasy / Dragon Royalty" style="background-image: url('https://narto-drama.com/assets/poster/1049193.jpg');"></div>
-        <div class="card" data-title="Lace Me Up, My Queen" data-sub="Royal Court / GL Romance" style="background-image: url('https://img.nartodrama-api.online/poster/69579.jpg');"></div>
-        <div class="card" data-title="Reign Me In, My Queen" data-sub="Palace Intrigue / Power Dynamics" style="background-image: url('https://narto-drama.com/assets/poster/910858.jpg');"></div>
-        <div class="card" data-title="Unblinded: My Girlfriend & I Slay" data-sub="Action / Urban Fantasy" style="background-image: url('https://img.nartodrama-api.online/poster/750491.jpg');"></div>
-        <div class="card" data-title="My Blood Elf Wife & Moonblood" data-sub="Elf Fantasy / Family Drama" style="background-image: url('https://img.nartodrama-api.online/poster/531412.jpg');"></div>
-        <div class="card" data-title="The Empress Secret Rose" data-sub="Historical / Imperial Court" style="background-image: url('https://img.nartodrama-api.online/poster/180293.webp');"></div>
-        <!-- Duplicate for infinite smooth loop -->
-        <div class="card" data-title="Marked By The Alpha Queen" data-sub="Dark Fantasy / Werewolf Alpha" style="background-image: url('https://img.nartodrama-api.online/poster/760481.jpg');"></div>
-        <div class="card" data-title="Sold To The Icy Dragon Queen" data-sub="Fantasy / Dragon Royalty" style="background-image: url('https://narto-drama.com/assets/poster/1049193.jpg');"></div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/760481.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Dark Fantasy / Werewolf Alpha</span>
+            <h4 class="card-title">Marked By The Alpha Queen I Swore To Kill</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/1049193.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Fantasy / Dragon Royalty</span>
+            <h4 class="card-title">Sold To The Icy Dragon Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/69579.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Royal Court / GL Romance</span>
+            <h4 class="card-title">Lace Me Up, My Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/910858.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Palace Intrigue / Power</span>
+            <h4 class="card-title">Reign Me In, My Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/750491.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Action / Urban Fantasy</span>
+            <h4 class="card-title">Unblinded: My Girlfriend & I Slay Them All</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/531412.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Elf Fantasy / Family Drama</span>
+            <h4 class="card-title">My Blood Elf Wife & Our Moonblood Daughter</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/180293.webp');">
+          <div class="card-overlay">
+            <span class="card-genre">Historical / Imperial Court</span>
+            <h4 class="card-title">The Empress Secret Rose</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+
+        <!-- Duplicate Set for Seamless Infinite Loop -->
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/760481.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Dark Fantasy / Werewolf Alpha</span>
+            <h4 class="card-title">Marked By The Alpha Queen I Swore To Kill</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/1049193.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Fantasy / Dragon Royalty</span>
+            <h4 class="card-title">Sold To The Icy Dragon Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/69579.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Royal Court / GL Romance</span>
+            <h4 class="card-title">Lace Me Up, My Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://narto-drama.com/assets/poster/910858.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Palace Intrigue / Power</span>
+            <h4 class="card-title">Reign Me In, My Queen</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/750491.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Action / Urban Fantasy</span>
+            <h4 class="card-title">Unblinded: My Girlfriend & I Slay Them All</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/531412.jpg');">
+          <div class="card-overlay">
+            <span class="card-genre">Elf Fantasy / Family Drama</span>
+            <h4 class="card-title">My Blood Elf Wife & Our Moonblood Daughter</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
+        <div class="card" style="background-image: url('https://img.nartodrama-api.online/poster/180293.webp');">
+          <div class="card-overlay">
+            <span class="card-genre">Historical / Imperial Court</span>
+            <h4 class="card-title">The Empress Secret Rose</h4>
+            <a href="https://t.me/thisisvyper" target="_blank" class="card-btn">WATCH ↗</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SECTION 3: COMMUNITY (Inspired by Reference Design Layout) -->
+  <!-- SECTION 3: COMMUNITY -->
   <section id="community" class="community-section">
     <div class="community-container">
       <div class="community-left">
         <div class="brand-circle-badge">
-          <div class="inner-badge-img" style="background-image: url('vyper.png');"></div>
+          <div class="inner-badge-img" style="background-image: url('vyper profile.webp');"></div>
           <span>vyper</span>
         </div>
-        <h3>VYPER VAULT</h3>
+        <h3>Vyper's Drama Den</h3>
         <p>We empower visual alchemy to share their stories and connect with the world.</p>
       </div>
 
@@ -124,17 +332,15 @@
         <div class="community-footer-grid">
           <div class="footer-box">
             <h4>Explore the Socials</h4>
-            <p>Explore the Socials of Vyper Community</p>
+            <p>Connect directly with Vyper's official Telegram hub</p>
             <div class="social-icons">
-              <a href="https://t.me/" target="_blank">TG</a>
-              <a href="#" target="_blank">X</a>
-              <a href="#" target="_blank">IG</a>
+              <a href="https://t.me/thisisvyper" target="_blank" class="tg-social-pill">TELEGRAM ↗</a>
             </div>
           </div>
           <div class="footer-box newsletter">
-            <h4>Newsletter</h4>
-            <input type="email" placeholder="Your email">
-            <button>→</button>
+            <h4>Drama Requests</h4>
+            <p>Can't find a GL series? Send a request via our bot.</p>
+            <a href="https://t.me/thisisvyper_reqbot" target="_blank" class="req-bot-btn">OPEN REQBOT →</a>
           </div>
         </div>
       </div>
