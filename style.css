@@ -387,7 +387,7 @@ html, body {
   text-align: center;
 }
 
-/* FEATURED SECTION */
+/* FEATURED SECTION (Interactive Touch/Hold Drag + Auto Slide) */
 .showcase {
   position: relative;
   min-height: 100vh;
@@ -443,7 +443,7 @@ html, body {
   letter-spacing: 1px;
 }
 
-/* Sliding Tracks */
+/* Sliding Tracks (JS Powered for Touch Drag + Auto Scroll) */
 .slider-track-container {
   width: 100%;
   max-width: 100vw;
@@ -452,6 +452,14 @@ html, body {
   position: relative;
   z-index: 2;
   padding: 8px 0;
+  cursor: grab;
+  touch-action: pan-y; /* Pinapayagan ang vertical scroll ng page habang naka-enable ang horizontal drag */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.slider-track-container:active {
+  cursor: grabbing;
 }
 
 .slider-track {
@@ -459,30 +467,6 @@ html, body {
   gap: 18px;
   width: max-content;
   will-change: transform;
-}
-
-.slide-right {
-  animation: scrollRight 42s linear infinite;
-}
-
-.slide-left {
-  animation: scrollLeft 42s linear infinite;
-}
-
-@keyframes scrollRight {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-@keyframes scrollLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-/* Pause on Hover OR Mobile Tap */
-.slider-track-container:hover .slider-track,
-.slider-track-container.paused .slider-track {
-  animation-play-state: paused;
 }
 
 /* Card Styling & Interactive Overlay */
@@ -495,7 +479,6 @@ html, body {
   background-position: center;
   position: relative;
   overflow: hidden;
-  cursor: pointer;
   border: 1px solid rgba(255,255,255,0.1);
   transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
 }
@@ -513,7 +496,8 @@ html, body {
 }
 
 .card:hover,
-.card.tapped {
+.card.tapped,
+.card.holding {
   transform: translateY(-6px) scale(1.03);
   border-color: var(--gold-accent);
   box-shadow: 0 12px 30px rgba(0,0,0,0.85), 0 0 24px var(--gold-glow);
@@ -521,7 +505,8 @@ html, body {
 }
 
 .card:hover .card-overlay,
-.card.tapped .card-overlay {
+.card.tapped .card-overlay,
+.card.holding .card-overlay {
   opacity: 1;
 }
 
@@ -726,7 +711,6 @@ html, body {
    RESPONSIVE BREAKPOINTS (iPad & Mobile)
    ========================================= */
 
-/* iPad / Tablet (<= 992px) */
 @media (max-width: 992px) {
   .navbar {
     padding: 16px 28px;
@@ -749,7 +733,6 @@ html, body {
   }
 }
 
-/* Mobile Phones (<= 640px) */
 @media (max-width: 640px) {
   .navbar {
     padding: 14px 16px;
@@ -761,7 +744,7 @@ html, body {
   }
 
   .nav-links {
-    display: none; /* Itatago sa maliit na screen para hindi masikip; may side-dots na pang-navigate */
+    display: none;
   }
 
   .cta-tg {
