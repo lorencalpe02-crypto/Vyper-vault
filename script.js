@@ -12,7 +12,6 @@ if (openModalBtn && bilibiliModal) {
     bilibiliModal.classList.remove('open');
   });
 
-  // Isara kapag pinindot ang labas ng modal box
   bilibiliModal.addEventListener('click', (e) => {
     if (e.target === bilibiliModal) {
       bilibiliModal.classList.remove('open');
@@ -20,34 +19,114 @@ if (openModalBtn && bilibiliModal) {
   });
 }
 
-// 2. Touch & Tap Support para sa Mobile/iPad Featured Slider
-const trackContainers = document.querySelectorAll('.slider-track-container');
-const allCards = document.querySelectorAll('.card');
+// 2. Interactive Touch-Hold Drag + Auto Infinite Marquee Slider
+function initDraggableMarquee(trackId, direction = 1, baseSpeed = 0.6) {
+  const track = document.getElementById(trackId);
+  if (!track) return;
+  const container = track.parentElement;
 
-allCards.forEach(card => {
-  card.addEventListener('click', (e) => {
-    // Kapag hindi yung "WATCH" link ang pinindot, i-toggle ang glow at pause state
-    if (!e.target.classList.contains('card-btn')) {
-      const container = card.closest('.slider-track-container');
-      const isAlreadyTapped = card.classList.contains('tapped');
+  let currentX = 0;
+  let isDragging = false;
+  let isHovering = false;
+  let startX = 0;
+  let prevTranslate = 0;
+  let hasMoved = false;
+  let activeCard = null;
 
-      // I-reset muna lahat ng cards
-      allCards.forEach(c => c.classList.remove('tapped'));
-      trackContainers.forEach(tc => tc.classList.remove('paused'));
+  // I-animate ang tuloy-tuloy na paggalaw
+  function animate() {
+    const halfWidth = track.scrollWidth / 2;
 
-      if (!isAlreadyTapped) {
-        card.classList.add('tapped');
-        if (container) container.classList.add('paused');
+    if (!isDragging && !isHovering && halfWidth > 0) {
+      currentX += baseSpeed * direction;
+    }
+
+    // Seamless infinite loop wrap-around
+    if (halfWidth > 0) {
+      if (currentX >= 0) {
+        currentX -= halfWidth;
+      } else if (currentX <= -halfWidth) {
+        currentX += halfWidth;
       }
     }
-  });
-});
 
-// Kapag pinindot ang labas ng cards sa mobile, ituloy ulit ang pag-slide
-document.addEventListener('click', (e) => {
+    track.style.transform = `translate3d(${currentX}px, 0, 0)`;
+    requestAnimationFrame(animate);
+  }
+
+  // Simulan sa gitnang offset kapag pakanan ang galaw para walang putol
+  setTimeout(() => {
+    if (direction === 1) {
+      currentX = -(track.scrollWidth / 2);
+    }
+    requestAnimationFrame(animate);
+  }, 50);
+
+  // Desktop Hover Pause
+  container.addEventListener('mouseenter', () => {
+    isHovering = true;
+  });
+
+  container.addEventListener('mouseleave', () => {
+    isHovering = false;
+    isDragging = false;
+    if (activeCard) {
+      activeCard.classList.remove('holding');
+      activeCard = null;
+    }
+  });
+
+  // Pointer Events (Gumagana pareho sa Mobile Touch-Hold at Mouse Drag)
+  container.addEventListener('pointerdown', (e) => {
+    // Kung yung "WATCH ↗" button mismo ang pinindot, hayaang mag-open ang link
+    if (e.target.closest('.card-btn')) return;
+
+    isDragging = true;
+    hasMoved = false;
+    startX = e.clientX;
+    prevTranslate = currentX;
+
+    // Pa-ilawin at i-highlight ang card na hinahawakan (hold)
+    const card = e.target.closest('.card');
+    if (card) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('tapped', 'holding'));
+      card.classList.add('holding');
+      activeCard = card;
+    }
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const diff = e.clientX - startX;
+    if (Math.abs(diff) > 5) {
+      hasMoved = true;
+    }
+    currentX = prevTranslate + diff;
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+
+    if (activeCard) {
+      activeCard.classList.remove('holding');
+      // Kapag mabilis na tap lang (hindi hinila), panatilihing naka-show ang details ng card
+      if (!hasMoved) {
+        activeCard.classList.add('tapped');
+      }
+      activeCard = null;
+    }
+  });
+}
+
+// Row 1: Gumagalaw pakanan (direction = 1), Row 2: Gumagalaw pakaliwa (direction = -1)
+initDraggableMarquee('row1', 1, 0.55);
+initDraggableMarquee('row2', -1, 0.55);
+
+// Kapag pinindot ang labas ng cards, itago ang tapped overlay
+document.addEventListener('pointerdown', (e) => {
   if (!e.target.closest('.card')) {
-    allCards.forEach(c => c.classList.remove('tapped'));
-    trackContainers.forEach(tc => tc.classList.remove('paused'));
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('tapped'));
   }
 });
 
