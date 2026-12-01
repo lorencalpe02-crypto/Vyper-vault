@@ -1,152 +1,217 @@
-// 1. Bilibili Pop-up Modal Logic
-const openModalBtn = document.getElementById('openBilibiliModal');
-const closeModalBtn = document.getElementById('closeBilibiliModal');
-const bilibiliModal = document.getElementById('bilibiliModal');
+/* =========================================================
+   1. 3D HOME HERO ENGINE (Three.js Gold Sculpture + Embers)
+   ========================================================= */
+(function initVyper3D() {
+  const canvas = document.getElementById('vyper-3d-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
 
-if (openModalBtn && bilibiliModal) {
-  openModalBtn.addEventListener('click', () => {
-    bilibiliModal.classList.add('open');
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(
+    45,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    100
+  );
+  camera.position.z = 7.5;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
+
+  // Metallic Gold Lighting
+  scene.add(new THREE.AmbientLight(0x221a0d, 1.5));
+
+  const keyLight = new THREE.PointLight(0xffe599, 3.2, 25);
+  keyLight.position.set(4, 4, 5);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.PointLight(0xd4af37, 2.6, 25);
+  rimLight.position.set(-5, -3, 3);
+  scene.add(rimLight);
+
+  const topLight = new THREE.DirectionalLight(0xfff2cc, 1.4);
+  topLight.position.set(0, 6, 4);
+  scene.add(topLight);
+
+  // 3D Coiled Viper-Crown Geometry
+  const sculptureGroup = new THREE.Group();
+
+  const goldMaterial = new THREE.MeshStandardMaterial({
+    color: 0xd4af37,
+    metalness: 0.92,
+    roughness: 0.22
   });
 
-  closeModalBtn.addEventListener('click', () => {
-    bilibiliModal.classList.remove('open');
+  const obsidianMaterial = new THREE.MeshStandardMaterial({
+    color: 0x111115,
+    metalness: 0.85,
+    roughness: 0.18
   });
 
-  bilibiliModal.addEventListener('click', (e) => {
-    if (e.target === bilibiliModal) {
-      bilibiliModal.classList.remove('open');
+  const knotGeo = new THREE.TorusKnotGeometry(1.55, 0.22, 180, 24, 3, 4);
+  sculptureGroup.add(new THREE.Mesh(knotGeo, goldMaterial));
+
+  const innerRingGeo = new THREE.TorusGeometry(1.15, 0.08, 24, 100);
+  const innerRing = new THREE.Mesh(innerRingGeo, obsidianMaterial);
+  innerRing.rotation.x = Math.PI / 3;
+  sculptureGroup.add(innerRing);
+
+  const haloGeo = new THREE.TorusGeometry(2.25, 0.025, 16, 120);
+  const haloRing = new THREE.Mesh(haloGeo, goldMaterial);
+  haloRing.rotation.x = -Math.PI / 2.6;
+  sculptureGroup.add(haloRing);
+
+  scene.add(sculptureGroup);
+
+  // 3D Floating Gold Dust Particles
+  const particleCount = window.innerWidth < 768 ? 140 : 260;
+  const particleGeo = new THREE.BufferGeometry();
+  const positions = new Float32Array(particleCount * 3);
+
+  for (let i = 0; i < particleCount * 3; i += 3) {
+    positions[i] = (Math.random() - 0.5) * 16;
+    positions[i + 1] = (Math.random() - 0.5) * 12;
+    positions[i + 2] = (Math.random() - 0.5) * 10;
+  }
+
+  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const particleMat = new THREE.PointsMaterial({
+    color: 0xf7df8b,
+    size: 0.055,
+    transparent: true,
+    opacity: 0.8,
+    blending: THREE.AdditiveBlending
+  });
+
+  const particles = new THREE.Points(particleGeo, particleMat);
+  scene.add(particles);
+
+  // Mouse & Gyroscope Parallax
+  let targetX = 0;
+  let targetY = 0;
+  const heroParallax = document.getElementById('hero-parallax');
+
+  window.addEventListener('mousemove', (e) => {
+    targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  window.addEventListener('deviceorientation', (e) => {
+    if (e.gamma !== null && e.beta !== null) {
+      targetX = Math.max(-1, Math.min(1, e.gamma / 30));
+      targetY = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
     }
   });
-}
 
-// 2. Interactive Touch-Hold Drag + Auto Infinite Marquee Slider
-function initDraggableMarquee(trackId, direction = 1, baseSpeed = 0.6) {
-  const track = document.getElementById(trackId);
-  if (!track) return;
-  const container = track.parentElement;
+  const clock = new THREE.Clock();
 
-  let currentX = 0;
+  function animate3D() {
+    requestAnimationFrame(animate3D);
+    const elapsed = clock.getElapsedTime();
+
+    sculptureGroup.rotation.y += 0.004;
+    sculptureGroup.rotation.x = Math.sin(elapsed * 0.5) * 0.15 + targetY * 0.35;
+    sculptureGroup.rotation.z = targetX * 0.25;
+
+    innerRing.rotation.y -= 0.008;
+    haloRing.rotation.z += 0.005;
+
+    sculptureGroup.position.y = Math.sin(elapsed * 1.1) * 0.14;
+
+    particles.rotation.y = elapsed * 0.03 + targetX * 0.1;
+    particles.position.y = Math.sin(elapsed * 0.4) * 0.2;
+
+    if (heroParallax) {
+      heroParallax.style.transform = `rotateY(${targetX * 5}deg) rotateX(${-targetY * 5}deg)`;
+    }
+
+    renderer.render(scene, camera);
+  }
+
+  animate3D();
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+
+/* =========================================================
+   2. FEATURED INFINITE AUTO-SCROLL & MANUAL DRAG SLIDER
+   ========================================================= */
+(function initFeaturedSlider() {
+  const wrapper = document.getElementById('featured-slider');
+  const track = document.getElementById('slider-track');
+  if (!wrapper || !track) return;
+
+  // Duplicate items for seamless infinite loop
+  track.innerHTML += track.innerHTML;
+
+  let scrollPos = 0;
   let isDragging = false;
-  let isHovering = false;
   let startX = 0;
-  let prevTranslate = 0;
-  let hasMoved = false;
-  let activeCard = null;
+  let dragStartScroll = 0;
+  const autoSpeed = 0.6;
 
-  // I-animate ang tuloy-tuloy na paggalaw
-  function animate() {
+  function step() {
     const halfWidth = track.scrollWidth / 2;
 
-    if (!isDragging && !isHovering && halfWidth > 0) {
-      currentX += baseSpeed * direction;
+    if (!isDragging) {
+      scrollPos += autoSpeed;
     }
 
-    // Seamless infinite loop wrap-around
-    if (halfWidth > 0) {
-      if (currentX >= 0) {
-        currentX -= halfWidth;
-      } else if (currentX <= -halfWidth) {
-        currentX += halfWidth;
-      }
+    if (scrollPos >= halfWidth) {
+      scrollPos -= halfWidth;
+    } else if (scrollPos < 0) {
+      scrollPos += halfWidth;
     }
 
-    track.style.transform = `translate3d(${currentX}px, 0, 0)`;
-    requestAnimationFrame(animate);
+    track.style.transform = `translate3d(${-scrollPos}px, 0, 0)`;
+    requestAnimationFrame(step);
   }
 
-  // Simulan sa gitnang offset kapag pakanan ang galaw para walang putol
-  setTimeout(() => {
-    if (direction === 1) {
-      currentX = -(track.scrollWidth / 2);
-    }
-    requestAnimationFrame(animate);
-  }, 50);
-
-  // Desktop Hover Pause
-  container.addEventListener('mouseenter', () => {
-    isHovering = true;
-  });
-
-  container.addEventListener('mouseleave', () => {
-    isHovering = false;
-    isDragging = false;
-    if (activeCard) {
-      activeCard.classList.remove('holding');
-      activeCard = null;
-    }
-  });
-
-  // Pointer Events (Gumagana pareho sa Mobile Touch-Hold at Mouse Drag)
-  container.addEventListener('pointerdown', (e) => {
-    // Kung yung "WATCH ↗" button mismo ang pinindot, hayaang mag-open ang link
-    if (e.target.closest('.card-btn')) return;
-
+  // Mouse Events
+  wrapper.addEventListener('mousedown', (e) => {
     isDragging = true;
-    hasMoved = false;
-    startX = e.clientX;
-    prevTranslate = currentX;
-
-    // Pa-ilawin at i-highlight ang card na hinahawakan (hold)
-    const card = e.target.closest('.card');
-    if (card) {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('tapped', 'holding'));
-      card.classList.add('holding');
-      activeCard = card;
-    }
+    startX = e.pageX;
+    dragStartScroll = scrollPos;
   });
 
-  window.addEventListener('pointermove', (e) => {
+  window.addEventListener('mousemove', (e) => {
     if (!isDragging) return;
-    const diff = e.clientX - startX;
-    if (Math.abs(diff) > 5) {
-      hasMoved = true;
-    }
-    currentX = prevTranslate + diff;
+    const dx = e.pageX - startX;
+    scrollPos = dragStartScroll - dx;
   });
 
-  window.addEventListener('pointerup', () => {
-    if (!isDragging) return;
+  window.addEventListener('mouseup', () => {
     isDragging = false;
-
-    if (activeCard) {
-      activeCard.classList.remove('holding');
-      // Kapag mabilis na tap lang (hindi hinila), panatilihing naka-show ang details ng card
-      if (!hasMoved) {
-        activeCard.classList.add('tapped');
-      }
-      activeCard = null;
-    }
-  });
-}
-
-// Row 1: Gumagalaw pakanan (direction = 1), Row 2: Gumagalaw pakaliwa (direction = -1)
-initDraggableMarquee('row1', 1, 0.55);
-initDraggableMarquee('row2', -1, 0.55);
-
-// Kapag pinindot ang labas ng cards, itago ang tapped overlay
-document.addEventListener('pointerdown', (e) => {
-  if (!e.target.closest('.card')) {
-    document.querySelectorAll('.card').forEach(c => c.classList.remove('tapped'));
-  }
-});
-
-// 3. Side Dots Scroll Watcher
-const sections = document.querySelectorAll('section');
-const dots = document.querySelectorAll('.dot');
-
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop;
-    if (window.scrollY >= sectionTop - 300) {
-      current = section.getAttribute('id');
-    }
   });
 
-  dots.forEach(dot => {
-    dot.classList.remove('active');
-    if (dot.getAttribute('href') === `#${current}`) {
-      dot.classList.add('active');
-    }
+  // Touch Events
+  wrapper.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    startX = e.touches[0].pageX;
+    dragStartScroll = scrollPos;
+  }, { passive: true });
+
+  wrapper.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    const dx = e.touches[0].pageX - startX;
+    scrollPos = dragStartScroll - dx;
+  }, { passive: true });
+
+  wrapper.addEventListener('touchend', () => {
+    isDragging = false;
   });
-});
+
+  requestAnimationFrame(step);
+})();
