@@ -72,7 +72,7 @@ body {
   color: var(--gold-bright);
 }
 
-/* 1. HERO SECTION */
+/* HERO SECTION */
 .hero-section {
   position: relative;
   width: 100%;
@@ -218,7 +218,7 @@ body {
   background: rgba(212, 175, 55, 0.1);
 }
 
-/* 2. FEATURED SLIDER SECTION */
+/* FEATURED DUAL-ROW SLIDER SECTION */
 .featured-section {
   padding: 5.5rem 0;
   background: var(--bg-obsidian);
@@ -253,7 +253,7 @@ body {
   color: var(--text-muted);
 }
 
-.slider-wrapper {
+.dual-slider-container {
   width: 100%;
   overflow: hidden;
   cursor: grab;
@@ -261,15 +261,21 @@ body {
   padding: 0.5rem 0;
 }
 
-.slider-wrapper:active {
+.dual-slider-container:active {
   cursor: grabbing;
 }
 
-.slider-track {
+.dual-slider-track {
   display: flex;
+  flex-direction: column;
   gap: 1.25rem;
   width: max-content;
   will-change: transform;
+}
+
+.slider-row {
+  display: flex;
+  gap: 1.25rem;
 }
 
 .drama-card {
@@ -299,10 +305,12 @@ body {
   color: #0a0906;
   background: var(--gold-bright);
   border-radius: 4px;
+  z-index: 2;
 }
 
+/* CARD POSTER COVERS (Gradient / Art Styles) */
 .card-poster {
-  height: 310px;
+  height: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -310,11 +318,20 @@ body {
   text-align: center;
   font-family: 'Cinzel', serif;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   letter-spacing: 0.08em;
   color: var(--gold-bright);
   border-bottom: 1px solid rgba(212, 175, 55, 0.14);
 }
+
+.poster-1 { background: linear-gradient(135deg, #2b1d0e 0%, #120c06 100%), radial-gradient(circle at top right, #d4af37 0%, transparent 60%); }
+.poster-2 { background: linear-gradient(135deg, #24141c 0%, #0d060a 100%), radial-gradient(circle at top right, #ff4d94 0%, transparent 60%); }
+.poster-3 { background: linear-gradient(135deg, #1f1a0d 0%, #0c0b05 100%), radial-gradient(circle at top right, #f7df8b 0%, transparent 60%); }
+.poster-4 { background: linear-gradient(135deg, #161822 0%, #080a0f 100%), radial-gradient(circle at top right, #4da6ff 0%, transparent 60%); }
+.poster-5 { background: linear-gradient(135deg, #261911 0%, #0f0a07 100%), radial-gradient(circle at top right, #ff8c42 0%, transparent 60%); }
+.poster-6 { background: linear-gradient(135deg, #221414 0%, #0a0606 100%), radial-gradient(circle at top right, #ff5353 0%, transparent 60%); }
+.poster-7 { background: linear-gradient(135deg, #11211e 0%, #050a09 100%), radial-gradient(circle at top right, #4ecdcd 0%, transparent 60%); }
+.poster-8 { background: linear-gradient(135deg, #1d1126 0%, #0b070f 100%), radial-gradient(circle at top right, #b44dff 0%, transparent 60%); }
 
 .card-meta {
   padding: 1rem;
@@ -335,7 +352,7 @@ body {
   color: var(--text-muted);
 }
 
-/* 3. COMMUNITY SECTION */
+/* COMMUNITY SECTION */
 .community-section {
   padding: 5rem 6%;
   background: #09090d;
@@ -408,6 +425,6 @@ body {
     width: 205px;
   }
   .card-poster {
-    height: 265px;
+    height: 240px;
   }
 }
