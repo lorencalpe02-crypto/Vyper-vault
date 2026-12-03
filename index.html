@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VYPER — Cinematic GL Hub & Archive</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PRELOADER (SON DAVEN VERTICAL SCANLINE VYPER) -->
+  <div class="preloader" id="preloader">
+    <div class="sd-loader-top">
+      <div class="sd-icon-bars">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="sd-tagline">CURATING DARK LUXURY GL ARCHIVES<br>SEE YOU IN THE SHADOWS</p>
+    </div>
+
+    <div class="sd-center-canvas-wrap">
+      <canvas id="vyperSlitherCanvas"></canvas>
+    </div>
+
+    <div class="sd-loader-bottom">
+      <div class="sd-meta-row">
+        <div class="sd-meta-left">
+          <span>VYPER HUB</span>
+          <span>CINEMATIC — ARCHIVE</span>
+        </div>
+        <div class="sd-meta-right">
+          <span id="loaderStatus">LOADING THE WEBSITE [0%]</span>
+          <span>PLEASE WAIT</span>
+        </div>
+      </div>
+      <div class="sd-massive-brand" id="sdBrandText">VYPER</div>
+    </div>
+  </div>
+
+  <!-- CINEMATIC AGE GATE OVERLAY (STARTUP ONLY) -->
+  <div class="access-gate-overlay" id="accessGateModal">
+    <div class="gate-parallax-bg" id="gateParallaxBg"></div>
+    <div class="gate-content">
+      <div class="gate-text-top" id="gateTextTop">ARE YOU OF</div>
+      
+      <div class="gate-center-elements" id="gateCenterElements">
+        <button class="gate-choice-btn" id="gateYesBtn">YES</button>
+        <div class="gate-center-logo-wrap">
+          <img src="Photos/Small center logo.png" alt="VYPER" class="gate-center-logo" onerror="this.style.display='none';">
+        </div>
+        <button class="gate-choice-btn" id="gateNoBtn">NO</button>
+      </div>
+
+      <div class="gate-text-bottom" id="gateTextBottom">LEGAL AGE?</div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor & CRT Bezel Frame -->
+  <div class="custom-cursor" id="cursor"></div>
+  <div class="crt-bezel-frame"></div>
+
+  <!-- FIXED TOP HUD NAVIGATION -->
+  <header class="top-nav-wrapper">
+    <div class="brand-left">
+      <a href="#homeSection" class="brand-logo-link">
+        <img src="Photos/silver.png" alt="VYPER" class="brand-logo" onerror="this.style.display='none'; document.getElementById('fallbackBrand').style.display='block';">
+        <span id="fallbackBrand" class="brand-fallback" style="display:none;">VYPER</span>
+      </a>
+    </div>
+
+    <nav class="top-right-links">
+      <a href="#homeSection">SESSIONS</a>
+      <a href="#featuredSection">FEATURED</a>
+      <a href="#communitySection">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- =========================================================
+       SECTION 1: HOME PAGE
+  ========================================================== -->
+  <section id="homeSection" class="scroll-section home-hero-section">
+    <canvas id="starfieldCanvas" class="starfield-canvas"></canvas>
+
+    <div class="home-hero-content anim-reveal">
+      <div class="coord-tag-top">[ 30-100HZ // CINEMATIC FREQUENCY ]</div>
+      
+      <h1 class="hero-massive-title">
+        <span>WELCOME</span> <span class="space-gap">TO</span>
+        <br>
+        <span class="gold-text space-gap">VYPER</span> <span>SITE</span>
+      </h1>
+
+      <div class="hero-bottom-desc">
+        <p>
+          Vyper brings Girls' Love enthusiasts together through curated dramas, exclusive community releases, 
+          and a shared passion for GL storytelling — all in one place.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#featuredSection" class="pill-btn primary">ENTER FEATURED &darr;</a>
+          <a href="#communitySection" class="pill-btn secondary">DISCOVER</a>
+        </div>
+      </div>
+
+      <div class="coord-tag-bottom">ALPHA + 6.8 HZ &nbsp;&bull;&nbsp; 0 &nbsp;&bull;&nbsp; ~</div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: FEATURED 3D WEBGL VAULT
+  ========================================================== -->
+  <section id="featuredSection" class="scroll-section featured-section">
+    <div id="webgl-container"></div>
+
+    <div class="vhs-telemetry-hud">
+      <div class="telemetry-center">
+        <div class="tape-code" id="activeTapeCode">VYPER-01</div>
+        <h2 class="tape-title" id="activeTapeTitle">GUARDED BY A QUEEN</h2>
+        <p class="tape-tagline" id="activeTapeDesc">CURATED TO DELIVER CINEMATIC GL STORIES, DARK LUXURY AESTHETICS, AND EXCLUSIVE VERTICAL DRAMAS.</p>
+        <div class="tape-meta-row">
+          <span id="activeTapeGenre">DARK FANTASY // ROYALTY</span>
+          <button class="inspect-tape-btn" id="inspectActiveBtn">[ INSPECT TAPE &nearr; ]</button>
+        </div>
+      </div>
+
+      <div class="hud-bottom-bar">
+        <div class="hud-bottom-left">
+          <span id="hudClock">00:00 PHT</span>
+          <span>3D REEL [ACTIVE]</span>
+        </div>
+        <div class="hud-bottom-center">
+          <button class="wheel-ctrl-btn" id="prevTapeBtn">&larr; PREV</button>
+          <span class="drag-hint">DRAG OR WHEEL TO ROTATE 3D TAPES</span>
+          <button class="wheel-ctrl-btn" id="nextTapeBtn">NEXT &rarr;</button>
+        </div>
+        <div class="hud-bottom-right">
+          <span>VYPER ARCHIVE</span>
+          <span id="hudCoords">X:000 Y:000</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: COMMUNITY PAGE
+  ========================================================== -->
+  <section id="communitySection" class="scroll-section community-section">
+    <div class="section-inner-comm">
+      <div class="comm-layout-grid">
+        <div class="comm-left anim-reveal">
+          <span class="section-index">[ 03 // NETWORK & BOTS ]</span>
+          <h2 class="section-heading">COMMUNITY HUBS</h2>
+          <p class="editorial-subtext">
+            Connect with our main Telegram community, use our automated request bots, or explore the Bilibili space.
+          </p>
+          <div class="comm-feature-box">
+            <div class="feature-badge">LIVE SYSTEM STATUS</div>
+            <p>Vaelith & Reqbot are available around the clock to assist with drama requests, community guidance, and automated services.</p>
+          </div>
+        </div>
+
+        <div class="comm-right">
+          <div class="index-list">
+            <a href="https://t.me/thisisvyper" target="_blank" class="index-row anim-reveal">
+              <div class="row-info">
+                <h3>VYPER COMMUNITY</h3>
+                <p>Official Telegram group for updates, discussions, and direct episode releases.</p>
+              </div>
+              <span class="row-num">[ 01 ] &nearr;</span>
+            </a>
+
+            <a href="https://t.me/vaelithismbot" target="_blank" class="index-row anim-reveal">
+              <div class="row-info">
+                <h3>VAELITH (Vyper's AI Assist)</h3>
+                <p>Interactive guide for archive navigation and series recommendations.</p>
+              </div>
+              <span class="row-num">[ 02 ] &nearr;</span>
+            </a>
+
+            <a href="https://t.me/thisisvyper_reqbot" target="_blank" class="index-row anim-reveal">
+              <div class="row-info">
+                <h3>REQBOT (Requesting Drama)</h3>
+                <p>Automated Telegram bot for fast, automated GL drama requests.</p>
+              </div>
+              <span class="row-num">[ 03 ] &nearr;</span>
+            </a>
+
+            <a href="https://www.bilibili.tv/en/space/1165057779" target="_blank" class="index-row anim-reveal">
+              <div class="row-info">
+                <h3>Bilibili Creator Space</h3>
+                <p>Watch curated edits, trailers, and full vertical short drama episodes.</p>
+              </div>
+              <span class="row-num">[ 04 ] &nearr;</span>
+            </a>
+          </div>
+
+          <div class="bottom-cta anim-reveal">
+            <a href="#homeSection" class="back-top-link">&uarr; BACK TO HOME</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW MODAL (POSTER SA KALIWA, ABOUT SA KANAN - BLACK & GOLD) -->
+  <div class="preview-modal" id="previewModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeModal">&times; CLOSE</button>
+      <div class="modal-grid">
+        <!-- POSTER IMAGE SA KALIWA -->
+        <div class="modal-poster-wrap">
+          <img id="modalPosterImg" src="" alt="Series Cover">
+        </div>
+
+        <!-- ABOUT SECTION SA KANAN -->
+        <div class="modal-info">
+          <span class="modal-tag" id="modalTag">VYPER-01 // VOL. 01</span>
+          <h2 id="modalTitle">Series Title</h2>
+          <p id="modalGenre" class="modal-genre">DARK FANTASY // ROYALTY</p>
+          
+          <div class="about-section-block">
+            <h3 class="about-heading">ABOUT</h3>
+            <p id="modalDesc">Description here.</p>
+          </div>
+
+          <div class="modal-actions">
+            <a href="#" id="modalTgBtn" target="_blank" class="tg-btn">
+              <span>OPEN TO VYPER DEN DRAMA</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

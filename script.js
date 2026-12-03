@@ -1,0 +1,537 @@
+// =========================================================
+// 0. PRELOADER & SON DAVEN STYLE VYPER SLITHER ANIMATION
+// =========================================================
+window.addEventListener('DOMContentLoaded', () => {
+  const preloader = document.getElementById('preloader');
+  const loaderStatus = document.getElementById('loaderStatus');
+  const gateModal = document.getElementById('accessGateModal');
+
+  // Init Vyper Slither Canvas Animation
+  const canvas = document.getElementById('vyperSlitherCanvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth > 768 ? 600 : 320;
+    canvas.height = window.innerHeight > 768 ? 260 : 180;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  let progress = 0;
+  let animFrameId;
+  let waveOffset = 0;
+
+  function drawVyperSlither() {
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    waveOffset += 0.04;
+    const centerY = canvas.height / 2;
+    const segments = 24;
+    const spacing = canvas.width / segments;
+
+    for (let i = 0; i < segments; i++) {
+      const x = i * spacing + (canvas.width * 0.1);
+      const y = centerY + Math.sin(waveOffset + i * 0.3) * 35 + Math.cos(waveOffset * 0.5 + i * 0.15) * 15;
+      const heightFactor = 45 + Math.sin(i * 0.4) * 15;
+
+      ctx.fillStyle = "#8c7a5b";
+      for (let sy = -heightFactor; sy < heightFactor; sy += 6) {
+        ctx.fillRect(x, y + sy, 4, 3);
+      }
+    }
+
+    animFrameId = requestAnimationFrame(drawVyperSlither);
+  }
+  drawVyperSlither();
+
+  // Loading progress simulation
+  const interval = setInterval(() => {
+    progress += Math.floor(Math.random() * 15) + 8;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      cancelAnimationFrame(animFrameId);
+
+      setTimeout(() => {
+        if (preloader) preloader.classList.add('fade-out');
+        
+        if (gateModal) {
+          gateModal.classList.add('active', 'opened');
+        }
+      }, 800);
+    }
+    if (loaderStatus) loaderStatus.textContent = `LOADING THE WEBSITE [${progress}%]`;
+  }, 90);
+
+  initStarfield();
+});
+
+// =========================================================
+// 1. STARFIELD & GOLD PARTICLES BACKGROUND ANIMATION
+// =========================================================
+function initStarfield() {
+  const canvas = document.getElementById('starfieldCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  let width = canvas.width = window.innerWidth;
+  let height = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const stars = [];
+  const numStars = 650;
+
+  for (let i = 0; i < numStars; i++) {
+    stars.push({
+      x: (Math.random() - 0.5) * width * 1.8,
+      y: (Math.random() - 0.5) * height * 1.8,
+      z: Math.random() * width,
+      size: Math.random() * 2.2 + 0.4,
+      color: Math.random() > 0.3 ? 'rgba(212, 175, 55, ' : 'rgba(255, 223, 128, '
+    });
+  }
+
+  function renderStars() {
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(0, 0, width, height);
+
+    const centerX = width / 2;
+    const centerY = height / 2;
+
+    stars.forEach(star => {
+      star.z -= 0.35;
+      if (star.z <= 0) star.z = width;
+
+      const k = 280 / star.z;
+      const px = star.x * k + centerX;
+      const py = star.y * k + centerY;
+
+      if (px >= 0 && px <= width && py >= 0 && py <= height) {
+        const pSize = Math.max(0.2, (1 - star.z / width) * star.size * 2);
+        const alpha = Math.min(1, (1 - star.z / width) * 0.9);
+        
+        ctx.fillStyle = star.color + alpha + ')';
+        ctx.fillRect(px, py, pSize, pSize);
+      }
+    });
+
+    requestAnimationFrame(renderStars);
+  }
+  renderStars();
+}
+
+// =========================================================
+// 2. 15 FEATURED SERIES DATA
+// =========================================================
+const archiveItems = [
+  { code: "VYPER-01", title: "GUARDED BY A QUEEN", sub: "ROYALTY // DARK FANTASY", img: "Photos/GUARDED BY A QUEEN.png", desc: "A powerful tale of loyalty, power, and protection deep within the dark queen's realm.", tgLink: "https://t.me/thisisvyper/122" },
+  { code: "VYPER-02", title: "DEAR EX, CALL ME AUNTIE", sub: "ROMANCE // DRAMA", img: "Photos/DEAR EX, CALL ME AUNTIE.png", desc: "Intense emotional tension bridging the gap between past heartbreak and the present.", tgLink: "https://t.me/thisisvyper/329" },
+  { code: "VYPER-03", title: "RIDE ME, MY MENTOR", sub: "EXCLUSIVE // TENSION", img: "Photos/RIDE ME, MY MENTOR.jpg", desc: "An exclusive series exploring power dynamics and deep emotional bonds.", tgLink: "https://t.me/thisisvyper/328" },
+  { code: "VYPER-04", title: "I KISSED A VAMPIRE QUEEN", sub: "SUPERNATURAL // GOTHIC", img: "Photos/I KISSED A VAMPIRE QUEEN.jpg", desc: "Dark fantasy filled with mystery, danger, and forbidden passion among immortals.", tgLink: "https://t.me/thisisvyper/21" },
+  { code: "VYPER-05", title: "ATHENA: MEDUSA LOVE ME ONCE MORE", sub: "MYTHOLOGY // GL", img: "Photos/ATHENA MEDUSA LOVE.jpg", desc: "Mythology reimagined with high-contrast visual aesthetics and moving romance.", tgLink: "https://t.me/thisisvyper/23" },
+  { code: "VYPER-06", title: "CHAINED TOGETHER", sub: "THRILLER // PASSION", img: "Photos/CHAINED TOGETHER.jpg", desc: "Bound together by circumstance until an undeniable connection takes over.", tgLink: "https://t.me/thisisvyper/233" },
+  { code: "VYPER-07", title: "SEAL OF SIN: THE ANGEL'S FORBIDDEN", sub: "ANGELS & DEMONS", img: "Photos/SEAL OF SIN.jpg", desc: "An angel and demon encounter leaving marks of intense devotion and transgression.", tgLink: "https://t.me/thisisvyper/262" },
+  { code: "VYPER-08", title: "THE GODMOTHER'S DEADLY REVENGE", sub: "SYNDICATE // LUXURY", img: "Photos/GODMOTHER'S REVENGE.jpg", desc: "Unforgiving justice and absolute retribution within a luxury syndicate world.", tgLink: "https://t.me/thisisvyper/359" },
+  { code: "VYPER-09", title: "MARKED BY THE ALPHA QUEEN I SWORE TO KILL", sub: "ABO // DOMINION", img: "Photos/MARKED BY THE ALPHA QUEEN.jpg", desc: "Exhibiting the absolute dominion of the Alpha Queen and predestined bonds.", tgLink: "https://t.me/thisisvyper/17" },
+  { code: "VYPER-10", title: "SOLD TO THE ICY DRAGON QUEEN", sub: "FANTASY // REALM", img: "Photos/SOLD TO THE ICY DRAGON.jpg", desc: "A frozen realm ruled by ice, thawed only by unexpected destiny.", tgLink: "https://t.me/thisisvyper/201" },
+  { code: "VYPER-11", title: "LACE ME UP, MY QUEEN", sub: "DARK LUXURY // GL", img: "Photos/LACE ME UP, MY QUEEN.jpg", desc: "A meticulously styled dark luxury narrative focusing on visual elegance.", tgLink: "https://t.me/thisisvyper/112" },
+  { code: "VYPER-12", title: "REIGN ME IN, MY QUEEN", sub: "VERTICAL // SERIES", img: "Photos/REIGN ME IN, MY QUEEN.jpg", desc: "Short drama packed with heavy emotional resonance and commanding aura.", tgLink: "https://t.me/thisisvyper/104" },
+  { code: "VYPER-13", title: "UNBLINDED: MY GIRLFRIEND AND I SLAY ALL", sub: "ACTION // THRILLER", img: "Photos/UNBLINDED MY GIRLFRIEND.jpg", desc: "Slaying the darkness together with unwavering loyalty and fierce action.", tgLink: "https://t.me/thisisvyper/52" },
+  { code: "VYPER-14", title: "MY BLOOD ELF WIFE & OUR MOON BLOOD DAUGHTER", sub: "FANTASY // EPIC", img: "Photos/MY BLOOD ELF WIFE.jpg", desc: "An epic fantasy journey bridging two worlds and moonblood bloodlines.", tgLink: "https://t.me/thisisvyper" },
+  { code: "VYPER-15", title: "THE EMPRESS'S SECRET ROSE", sub: "PALACE // INTRIGUE", img: "Photos/THE EMPRESS SECRET ROSE.webp", desc: "Palace intrigue, hidden motives, and a delicate blooming romance.", tgLink: "https://t.me/thisisvyper/185" }
+];
+
+// =========================================================
+// 3. THREE.JS 3D ARC STAGE
+// =========================================================
+const container = document.getElementById('webgl-container');
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 0.2, 13.5);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+if (container) container.appendChild(renderer.domElement);
+
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const keyLight = new THREE.DirectionalLight(0xfff5e4, 1.1);
+keyLight.position.set(-4, 6, 9);
+scene.add(keyLight);
+const rimLight = new THREE.DirectionalLight(0xd4af37, 0.6);
+rimLight.position.set(6, -3, 6);
+scene.add(rimLight);
+
+const tapeGroup = new THREE.Group();
+scene.add(tapeGroup);
+
+const tapeMeshes = [];
+const plasticMat = new THREE.MeshStandardMaterial({ color: 0x141417, roughness: 0.45, metalness: 0.25 });
+const textureLoader = new THREE.TextureLoader();
+
+archiveItems.forEach((item, index) => {
+  const coverTex = textureLoader.load(item.img);
+  coverTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  coverTex.colorSpace = THREE.SRGBColorSpace;
+
+  const spineCanvas = document.createElement('canvas');
+  spineCanvas.width = 128; spineCanvas.height = 768;
+  const sCtx = spineCanvas.getContext('2d');
+  sCtx.fillStyle = "#121215"; sCtx.fillRect(0, 0, 128, 768);
+  sCtx.save();
+  sCtx.translate(64, 384); sCtx.rotate(-Math.PI / 2);
+  sCtx.fillStyle = "#d4af37"; sCtx.font = "bold 24px monospace"; sCtx.textAlign = "center";
+  sCtx.fillText(`${item.code} // ${item.title}`, 0, 8);
+  sCtx.restore();
+  const spineTex = new THREE.CanvasTexture(spineCanvas);
+
+  const materials = [
+    new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.5, metalness: 0.15 }),
+    new THREE.MeshStandardMaterial({ map: spineTex, roughness: 0.5, metalness: 0.15 }),
+    plasticMat, plasticMat,
+    new THREE.MeshStandardMaterial({ map: coverTex, roughness: 0.35, metalness: 0.05 }),
+    plasticMat
+  ];
+
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(3.2, 4.9, 0.62), materials);
+  mesh.userData = { index, item };
+  tapeGroup.add(mesh);
+  tapeMeshes.push(mesh);
+});
+
+let targetIndex = 0;
+let currentIndex = 0;
+let isDragging = false;
+let dragStartX = 0;
+let dragStartIndex = 0;
+let dragDistance = 0;
+let mouseX = 0, mouseY = 0;
+
+let isHolding = false;
+let autoPlaySpeed = 0.0035; 
+let autoDirection = 1; 
+
+window.addEventListener('mousemove', (e) => {
+  mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+  mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+  const cursor = document.getElementById('cursor');
+  if (cursor) { cursor.style.left = `${e.clientX}px`; cursor.style.top = `${e.clientY}px`; }
+
+  const coords = document.getElementById('hudCoords');
+  if (coords) coords.textContent = `X:${String(e.clientX).padStart(3, '0')} Y:${String(Math.round(e.clientY + window.scrollY)).padStart(3, '0')}`;
+
+  if (isDragging) {
+    const deltaX = e.clientX - dragStartX;
+    dragDistance = Math.abs(deltaX);
+    targetIndex = dragStartIndex - deltaX * 0.0065;
+    targetIndex = Math.max(0, Math.min(archiveItems.length - 1, targetIndex));
+  }
+});
+
+if (container) {
+  container.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    isHolding = true; 
+    dragStartX = e.clientX;
+    dragStartIndex = targetIndex;
+    dragDistance = 0;
+  });
+}
+
+window.addEventListener('mouseup', (e) => {
+  if (isDragging) {
+    isDragging = false;
+    isHolding = false; 
+    targetIndex = Math.round(targetIndex);
+    if (dragDistance < 6) {
+      mouseVec.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseVec.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(mouseVec, camera);
+      const intersects = raycaster.intersectObjects(tapeMeshes);
+      if (intersects.length > 0) {
+        const hit = intersects[0].object;
+        const idx = hit.userData.index;
+        if (idx === Math.round(currentIndex)) {
+          openTapeModal(hit.userData.item, idx);
+        } else {
+          targetIndex = idx;
+        }
+      }
+    }
+  }
+});
+
+const featuredSection = document.getElementById('featuredSection');
+
+if (featuredSection) {
+  featuredSection.addEventListener('wheel', (e) => {
+    isHolding = true;
+    setTimeout(() => { isHolding = false; }, 2000);
+
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault();
+      targetIndex += e.deltaX * 0.005;
+      targetIndex = Math.max(0, Math.min(archiveItems.length - 1, targetIndex));
+    }
+  }, { passive: false });
+}
+
+const prevTapeBtn = document.getElementById('prevTapeBtn');
+if (prevTapeBtn) {
+  prevTapeBtn.addEventListener('click', () => { 
+    isHolding = true; setTimeout(() => { isHolding = false; }, 2000);
+    targetIndex = Math.max(0, Math.round(targetIndex) - 1); 
+  });
+}
+
+const nextTapeBtn = document.getElementById('nextTapeBtn');
+if (nextTapeBtn) {
+  nextTapeBtn.addEventListener('click', () => { 
+    isHolding = true; setTimeout(() => { isHolding = false; }, 2000);
+    targetIndex = Math.min(archiveItems.length - 1, Math.round(targetIndex) + 1); 
+  });
+}
+
+// =========================================================
+// MODAL CONTROLLER & SCROLL LOCK
+// =========================================================
+const previewModal = document.getElementById('previewModal');
+const modalPosterImg = document.getElementById('modalPosterImg');
+
+function openTapeModal(item, index) {
+  isHolding = true; 
+  document.getElementById('modalTag').textContent = `${item.code} // VOL. ${String(index + 1).padStart(2, '0')}`;
+  document.getElementById('modalTitle').textContent = item.title;
+  document.getElementById('modalGenre').textContent = item.sub;
+  document.getElementById('modalDesc').textContent = item.desc;
+  document.getElementById('modalTgBtn').href = item.tgLink;
+
+  if (modalPosterImg) {
+    modalPosterImg.src = item.img;
+  }
+
+  previewModal.classList.add('active');
+  document.body.classList.add('modal-open'); 
+}
+
+function closeTapeModal() {
+  const currentScrollY = window.scrollY || window.pageYOffset;
+  
+  previewModal.classList.remove('active');
+  document.body.classList.remove('modal-open'); 
+  isHolding = false;
+
+  // Panatilihin ang eksaktong pwesto sa mobile at desktop
+  window.scrollTo({
+    top: currentScrollY,
+    behavior: 'instant'
+  });
+}
+
+const closeModalBtn = document.getElementById('closeModal');
+if (closeModalBtn) {
+  closeModalBtn.addEventListener('click', closeTapeModal);
+}
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' || e.keyCode === 27) {
+    const previewModal = document.getElementById('previewModal');
+    if (previewModal && previewModal.classList.contains('active')) {
+      e.preventDefault(); // Pigilan ang default jump ng browser
+      
+      // I-save ang kasalukuyang pwesto bago isara
+      const scrollY = window.scrollY;
+      closeTapeModal();
+      
+      // I-lock pabalik sa eksaktong pwesto kung saan ka nakatayo
+      window.scrollTo({ top: scrollY, behavior: 'instant' });
+    }
+  }
+});
+
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' || e.keyCode === 27) {
+    closeTapeModal();
+  }
+});
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('is-visible');
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.anim-reveal').forEach(el => revealObserver.observe(el));
+
+const raycaster = new THREE.Raycaster();
+const mouseVec = new THREE.Vector2();
+
+let lastActiveIdx = -1;
+function animate() {
+  requestAnimationFrame(animate);
+
+  if (!isHolding && previewModal && !previewModal.classList.contains('active')) {
+    targetIndex += autoPlaySpeed * autoDirection;
+    if (targetIndex >= archiveItems.length - 1) {
+      targetIndex = archiveItems.length - 1;
+      autoDirection = -1; 
+    } 
+    else if (targetIndex <= 0) {
+      targetIndex = 0;
+      autoDirection = 1; 
+    }
+  }
+
+  currentIndex += (targetIndex - currentIndex) * 0.05;
+
+  camera.position.x += (mouseX * 0.65 - camera.position.x) * 0.05;
+  camera.position.y += (0.2 + mouseY * 0.35 - camera.position.y) * 0.05;
+  camera.lookAt(0, -0.15, 0);
+
+  const arcRadius = 11.5;
+  tapeMeshes.forEach((mesh, i) => {
+    const offset = i - currentIndex;
+    const angle = offset * 0.36;
+    mesh.position.x = Math.sin(angle) * arcRadius;
+    mesh.position.z = (Math.cos(angle) - 1) * arcRadius * 0.85;
+    mesh.position.y = -Math.pow(Math.abs(offset), 1.6) * 0.28 + 0.35;
+    
+    const baseRotationY = -angle * 1.15;
+    const centerFactor = Math.max(0, 1 - Math.abs(offset));
+    
+    mesh.rotation.y = baseRotationY * (1 - centerFactor * 0.3) + (i === Math.round(currentIndex) ? mouseX * 0.14 : 0);
+    mesh.rotation.x = i === Math.round(currentIndex) ? -mouseY * 0.08 : 0.04;
+    mesh.rotation.z = -offset * 0.03;
+  });
+
+  const activeIdx = Math.max(0, Math.min(archiveItems.length - 1, Math.round(currentIndex)));
+  if (activeIdx !== lastActiveIdx) {
+    lastActiveIdx = activeIdx;
+    const item = archiveItems[activeIdx];
+    document.getElementById('activeTapeCode').textContent = item.code;
+    document.getElementById('activeTapeTitle').textContent = item.title;
+    document.getElementById('activeTapeDesc').textContent = item.desc;
+    document.getElementById('activeTapeGenre').textContent = item.sub;
+  }
+
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// =========================================================
+// 4. FULL-PAGE SECTION SCROLL SNAP (STRICT INDEX STEPPER)
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+  const sections = document.querySelectorAll(".scroll-section");
+  let currentIdx = 0;
+  let isScrolling = false;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        sections.forEach((sec, idx) => {
+          if (sec === entry.target) {
+            currentIdx = idx;
+          }
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+
+  sections.forEach(sec => observer.observe(sec));
+
+  window.addEventListener("wheel", (e) => {
+    const previewModal = document.getElementById("previewModal");
+    if (previewModal && previewModal.classList.contains("active")) return;
+    
+    const gateModal = document.getElementById("accessGateModal");
+    if (gateModal && gateModal.classList.contains("active") && !gateModal.classList.contains("fade-out")) return;
+
+    if (e.target.closest('#webgl-container')) {
+      return; 
+    }
+
+    if (e.target.closest('.index-list')) {
+      return;
+    }
+
+    if (isScrolling) {
+      e.preventDefault();
+      return;
+    }
+
+    const direction = e.deltaY > 0 ? 1 : -1;
+    let nextIdx = currentIdx + direction;
+
+    if (nextIdx < 0) nextIdx = 0;
+    if (nextIdx >= sections.length) nextIdx = sections.length - 1;
+
+    if (nextIdx !== currentIdx) {
+      e.preventDefault();
+      isScrolling = true;
+      currentIdx = nextIdx;
+
+      sections[currentIdx].scrollIntoView({
+        behavior: "smooth"
+      });
+
+      setTimeout(() => {
+        isScrolling = false;
+      }, 750);
+    }
+  }, { passive: false });
+});
+
+// =========================================================
+// 5. CINEMATIC STARTUP AGE GATE & MOUSE PARALLAX CONTROLLER
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+  const gateModal = document.getElementById("accessGateModal");
+  const gateParallaxBg = document.getElementById("gateParallaxBg");
+  const gateYesBtn = document.getElementById("gateYesBtn");
+  const gateNoBtn = document.getElementById("gateNoBtn");
+
+  window.addEventListener('mousemove', (e) => {
+    if (gateModal && gateModal.classList.contains('active') && !gateModal.classList.contains('fade-out')) {
+      const x = (e.clientX / window.innerWidth - 0.5) * 25;
+      const y = (e.clientY / window.innerHeight - 0.5) * 25;
+      if (gateParallaxBg) {
+        gateParallaxBg.style.transform = `translate(${x}px, ${y}px)`;
+      }
+    }
+  });
+
+  if (gateYesBtn) {
+    gateYesBtn.addEventListener('click', () => {
+      gateModal.classList.add('fade-out');
+      setTimeout(() => {
+        gateModal.classList.remove('active', 'opened');
+      }, 800);
+    });
+  }
+
+  if (gateNoBtn) {
+    gateNoBtn.addEventListener('click', () => {
+      gateModal.classList.add('fade-out');
+      setTimeout(() => {
+        gateModal.classList.remove('active', 'opened');
+      }, 800);
+    });
+  }
+});
